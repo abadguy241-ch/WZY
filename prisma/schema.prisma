@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  user_id    String   @id @default(uuid())
+  student_id String   @unique
+  gender     String
+  grade      String
+  major      String
+  contact    String
+  created_at DateTime @default(now())
+
+  @@map("users")
+}
+
+model MicroMajor {
+  major_id          String @id
+  college_name      String
+  major_name        String
+  director          String
+  introduction      String
+  objectives        String
+  courses           String
+  target_audience   String
+  contact_person    String
+  contact_info      String
+  enrollment_channel String
+  keywords          String
+
+  @@map("micro_majors")
+}
+
+model College {
+  college_id   String @id
+  college_name String
+
+  @@map("colleges")
+}
