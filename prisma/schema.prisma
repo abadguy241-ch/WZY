@@ -1,12 +1,12 @@
+datasource db {
+  provider  = "postgresql"  // 將原本的 "sqlite" 改成 "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL") // 建議加上這行，對應你剛才設定的環境變數
+}
+
 generator client {
   provider = "prisma-client-js"
 }
-
-datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
-}
-
 model User {
   user_id    String   @id @default(uuid())
   student_id String   @unique
